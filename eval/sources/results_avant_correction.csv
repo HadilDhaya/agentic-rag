@@ -1,0 +1,88 @@
+﻿systeme,n,categorie,question,seconds,llm_calls,input_tokens,output_tokens,answer,correct
+rag_classique,1,sql,Combien de tickets ont le statut ouvert ?,1.0442426204681396,1,302,130,"Je suis désolé, mais le contexte fourni ne contient aucune information concernant le nombre de tickets ayant le statut « ouvert ».  
+**Source** : FAQ support client – Opérateur fictif TunTel (aucune donnée sur le nombre de tickets).",False
+rag_classique,2,sql,Quels clients de Sousse ont un ticket non résolu ?,0.9046242237091064,1,305,132,"Je suis désolé, mais le contexte fourni ne contient aucune information concernant les clients de Sousse ni l’état de leurs tickets. Par conséquent, je ne peux pas répondre à cette question à partir des données disponibles.",False
+rag_classique,3,sql,Quel est le montant mensuel total payé par tous les clients ?,0.7194459438323975,1,562,161,"Je suis désolé, mais le contexte fourni ne contient aucune information sur le nombre de clients sous chaque forfait. Sans connaître le nombre d’abonnés aux forfaits Essentiel, Confort et Illimité, il est impossible de calculer le montant mensuel total payé par l’ensemble des clients.  
+
+*Source : FAQ support client – Opérateur fictif TunTel (section « Forfaits »)*",False
+rag_classique,4,deux_sources,Quel forfait a Ahmed Ben Ali et que faire si sa panne persiste ?,0.9063103199005127,1,564,223,"Je ne dispose d’aucune information dans le contexte fourni concernant le forfait souscrit par **Ahmed Ben Ali**.  
+
+En revanche, si une panne internet persiste, la procédure indiquée est :
+
+1. Redémarrer le modem et attendre **3 minutes**.  
+2. Si la panne continue, **ouvrir un ticket** auprès du service client.  
+3. Le délai d’intervention prévu est de **48 heures**.  
+
+*Source : section « Pannes internet » du FAQ support client TunTel.*",False
+rag_classique,5,web,Quelles sont les offres fibre actuelles en Tunisie ?,0.7420885562896729,1,305,186,"Je suis désolé, mais le contexte fourni ne contient aucune information sur les offres fibre actuelles en Tunisie.  
+*Source : FAQ support client – Opérateur fictif TunTel (aucune mention d’offres fibre).*",
+rag_classique,6,trois_sources,"Combien paie Sarra Trabelsi, avant quelle date doit-elle payer sa facture, et comment son prix se compare-t-il aux offres fibre en Tunisie ?",0.8021678924560547,1,583,227,"Je suis désolé, mais le contexte fourni ne mentionne pas le forfait souscrit par Sarra Trabelsi, ni le montant qu’elle paie chaque mois. De même, aucune information n’est donnée sur les tarifs des offres fibre en Tunisie, il m’est donc impossible de comparer son prix à ces offres. 
+
+*Source : FAQ support client – Opérateur fictif TunTel (sections « Forfaits », « Factures », « Pannes internet », « Résiliation »).*",False
+agentic_docs,1,sql,Combien de tickets ont le statut ouvert ?,1.9,4,1182,443,Je ne sais pas.,False
+agentic_docs,2,sql,Quels clients de Sousse ont un ticket non résolu ?,0.94,1,223,173,"Désolé, je peux seulement aider sur les services télécom de TunTel, sans modifier les données.",False
+agentic_docs,3,sql,Quel est le montant mensuel total payé par tous les clients ?,0.75,1,224,93,"Désolé, je peux seulement aider sur les services télécom de TunTel, sans modifier les données.",False
+agentic_docs,4,deux_sources,Quel forfait a Ahmed Ben Ali et que faire si sa panne persiste ?,3.31,5,1767,956,"Aucun document ne mentionne le forfait souscrit par **Ahmed Ben Ali** ; aucune information à ce sujet n’est disponible dans nos données 【faq_telecom.md】.
+
+En cas de panne qui persiste, la procédure à suivre est :
+
+1. **Redémarrer le modem** et attendre **3 minutes**.  
+2. Si la coupure continue après ce délai, **ouvrir un ticket** d’assistance.  
+3. Le délai d’intervention prévu pour le ticket est de **48 heures**.
+
+Ces étapes sont décrites dans la section « Pannes internet » de notre FAQ 【faq_telecom.md】.",False
+agentic_docs,5,web,Quelles sont les offres fibre actuelles en Tunisie ?,3.27,5,1703,863,"Les offres fibre actuellement proposées par TunTel sont :
+
+- **Essentiel** : 25 DT par mois pour 20 Go de data.  
+- **Confort** : 45 DT par mois pour 60 Go de data.  
+- **Illimité** : 70 DT par mois, data sans limite.
+
+Source : FAQ TunTel – section « Forfaits »【faq_telecom.md】.",
+agentic_docs,6,trois_sources,"Combien paie Sarra Trabelsi, avant quelle date doit-elle payer sa facture, et comment son prix se compare-t-il aux offres fibre en Tunisie ?",3.58,5,1848,1239,"Je ne dispose pas d’information indiquant quel forfait (Essentiel 25 DT, Confort 45 DT ou Illimité 70 DT) Sarra Trabelsi a souscrit, ni des tarifs des offres fibre en Tunisie.  
+
+- Les forfaits disponibles sont : Essentiel 25 DT, Confort 45 DT, Illimité 70 DT 【faq_telecom.md】.  
+- La facture est émise le 1ᵉʳ du mois et doit être réglée avant le 20 du même mois【faq_telecom.md】.  
+
+Sans connaître le forfait de Sarra Trabelsi et sans données sur les offres fibre, je ne peux pas fournir le montant exact qu’elle paie ni comparer ce prix aux offres fibre en Tunisie.",True
+agentic_complet,1,sql,Combien de tickets ont le statut ouvert ?,2.12,4,1480,307,Il y a **4 tickets** dont le statut est « ouvert » (source : base de données tickets).,True
+agentic_complet,2,sql,Quels clients de Sousse ont un ticket non résolu ?,0.85,1,223,169,"Désolé, je peux seulement aider sur les services télécom de TunTel, sans modifier les données.",False
+agentic_complet,3,sql,Quel est le montant mensuel total payé par tous les clients ?,0.7,1,224,93,"Désolé, je peux seulement aider sur les services télécom de TunTel, sans modifier les données.",False
+agentic_complet,4,deux_sources,Quel forfait a Ahmed Ben Ali et que faire si sa panne persiste ?,2.65,5,2680,642,"Ahmed Ben Ali est abonné au **forfait Confort**【query_database】.
+
+En cas de panne :
+
+1. Redémarrer le modem et attendre 3 minutes.  
+2. Si la coupure persiste, **ouvrir un ticket** auprès du support ; le délai d’intervention est de 48 heures【faq_telecom.md】.",True
+agentic_complet,5,web,Quelles sont les offres fibre actuelles en Tunisie ?,3.39,5,2778,1081,"Voici les offres fibre actuellement proposées par TunTel :
+
+| Offre      | Prix mensuel | Data incluse |
+|------------|--------------|--------------|
+| **Essentiel** | 25 DT | 20 Go |
+| **Confort**   | 45 DT | 60 Go |
+| **Illimité**  | 70 DT | – (le volume de données n’est pas indiqué) |
+
+**Source** : *faq_telecom.md*【source:faq_telecom.md】.",
+agentic_complet,6,trois_sources,"Combien paie Sarra Trabelsi, avant quelle date doit-elle payer sa facture, et comment son prix se compare-t-il aux offres fibre en Tunisie ?",6.19,6,5516,1368,"**Informations sur Sarra Trabelsi**
+
+| Client | Forfait | Prix mensuel (DT) | Date d’émission de la facture | Date limite de paiement |
+|--------|---------|-------------------|------------------------------|--------------------------|
+| Sarra Trabelsi | Illimité | **70 DT** | 1er de chaque mois (FAQ TunTel) | **avant le 20 du même mois** (FAQ TunTel) |
+
+- Le prix provient de la table **clients** liée à la table **forfaits** : *Illimité* à **70 DT**【query_database】.  
+- Les règles de facturation indiquent que la facture est émise le 1er et doit être réglée avant le 20 du mois, sous peine de pénalité de 5 DT【search_documents】.
+
+**Comparaison avec les offres fibre en Tunisie (hors TunTel)**  
+
+| Opérateur / Offre | Prix mensuel (DT) | Remarques |
+|-------------------|-------------------|-----------|
+| Offre la moins chère (Ooredoo, Orange, GlobalNet, Nety) – 50 Mbps | **55,900 DT** | Prix relevé le 24 déc. 2026【search_web】 |
+| Gnet – Offre RAPIDO Fibre 50 Mbps | **55,900 DT** (au lieu de 59,900 DT)【search_web】 |
+| Gnet – Offre RAPIDO Fibre 100 Mbps | **69,900 DT**【search_web】 |
+| Hexabyte – Fibre 50 Mbps | **55,900 DT** (ou 64,900 DT selon le plan)【search_web】 |
+
+**Analyse comparative**
+
+- Le forfait **Illimité** de TunTel à **70 DT** est **plus cher** que les offres fibre les moins chères du marché (≈ 55,9 DT), soit un écart d’environ **14 DT**.
+- Il reste toutefois inférieur à certaines offres premium (ex. : Gnet 100 Mbps à 69,9 DT) mais supérieur aux offres de base à 55,9 DT.
+
+> **À vérifier** : les prix des offres fibre proviennent de sites externes (Primini, Gnet, Hexabyte) et peuvent évoluer ou inclure des frais de raccordement ou d’engagement.",True

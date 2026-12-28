@@ -1,0 +1,4 @@
+systeme,correct,seconds,tokens,llm_calls
+agentic_complet,1.0,3.52,3987.67,4.67
+agentic_docs,0.2,2.85,2245.67,4.5
+rag_classique,0.0,0.85,613.33,1.0
