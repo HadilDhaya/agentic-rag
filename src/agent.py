@@ -75,10 +75,20 @@ def guard_node(state: State):
 
 
 def agent_node(state: State):
+    messages = state["messages"]
+    start = max(i for i, m in enumerate(messages) if m.type == "human")
+    observations = [m.content for m in messages[start:] if m.type == "tool"]
+    if len(observations) >= 4:  # assez cherché : conclure sans outil
+        data = "\n".join(observations)[-6000:]
+        final = base_llm.invoke([
+            SystemMessage("Réponds en français, uniquement à partir des résultats, en citant "
+                          "la source. Si l'information n'y figure pas, dis-le clairement."),
+            HumanMessage(f"Question : {messages[start].content}\nRésultats :\n{data}")])
+        return {"messages": [final]}
     system = SYSTEM
     if state["feedback"]:
         system += f"\nTa réponse précédente a été rejetée. {state['feedback']}"
-    return {"messages": [llm.invoke([SystemMessage(system)] + state["messages"])]}
+    return {"messages": [llm.invoke([SystemMessage(system)] + messages)]}
 
 
 def reflect_node(state: State):
